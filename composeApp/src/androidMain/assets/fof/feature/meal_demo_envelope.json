@@ -1,0 +1,248 @@
+{
+  "specVersion": 1,
+  "minEngineVersion": 1,
+  "featureId": "meal-demo",
+  "checksumSha256": "bd16d0d8fce40e9a3ee6894c8f10f836fc1808001a481d7656dfb9574b218f03",
+  "signature": "",
+  "payload": {
+    "routes": [
+      {
+        "id": "home",
+        "screenId": "homeScreen",
+        "path": "/",
+        "deepLinks": [
+          "fof://home"
+        ]
+      },
+      {
+        "id": "detail",
+        "screenId": "detailScreen",
+        "path": "/meal/{id}",
+        "deepLinks": [
+          "fof://meal/{id}"
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "id": "homeScreen",
+        "title": "Meals",
+        "dataSources": [
+          {
+            "id": "search",
+            "type": "http.getJson",
+            "path": "https://www.themealdb.com/api/json/v1/1/search.php?s=${state.search}"
+          }
+        ],
+        "root": {
+          "id": "root",
+          "type": "Column",
+          "props": {},
+          "children": [
+            {
+              "id": "title",
+              "type": "Text",
+              "props": {
+                "text": "Meals",
+                "style": "title"
+              },
+              "children": [],
+              "actions": {}
+            },
+            {
+              "id": "sp1",
+              "type": "Spacer",
+              "props": {
+                "heightDp": 8
+              },
+              "children": [],
+              "actions": {}
+            },
+            {
+              "id": "searchField",
+              "type": "TextField",
+              "props": {
+                "stateKey": "search",
+                "placeholder": "Search meals (live)"
+              },
+              "children": [],
+              "actions": {}
+            },
+            {
+              "id": "searchBtn",
+              "type": "Button",
+              "props": {
+                "text": "Search"
+              },
+              "children": [],
+              "actions": {
+                "onTap": {
+                  "type": "refresh",
+                  "params": {
+                    "dataSourceId": "search"
+                  }
+                }
+              },
+              "analytics": {
+                "onTap": "search_clicked",
+                "props": {}
+              }
+            },
+            {
+              "id": "divider1",
+              "type": "Divider",
+              "props": {},
+              "children": [],
+              "actions": {}
+            },
+            {
+              "id": "list",
+              "type": "LazyColumn",
+              "props": {
+                "items": "${data.search.meals}"
+              },
+              "children": [],
+              "actions": {},
+              "analytics": {
+                "onImpression": "meals_list_impression",
+                "props": {}
+              },
+              "itemTemplate": {
+                "id": "itemCard",
+                "type": "Card",
+                "props": {},
+                "children": [
+                  {
+                    "id": "column",
+                    "type": "Column",
+                    "props": {},
+                    "children": [
+                      {
+                        "id": "thumb",
+                        "type": "Image",
+                        "props": {
+                          "url": "${item.strMealThumb}",
+                          "heightDp": 120
+                        }
+                      },
+                      {
+                        "id": "itemText",
+                        "type": "Text",
+                        "props": {
+                          "text": "${item.strMeal}",
+                          "style": "subtitle"
+                        },
+                        "children": [],
+                        "actions": {}
+                      }
+                    ],
+                    "actions": {}
+                  }
+                ],
+                "actions": {
+                  "onTap": {
+                    "type": "navigate",
+                    "params": {
+                      "routeId": "detail",
+                      "params": {
+                        "id": "${item.idMeal}"
+                      }
+                    }
+                  }
+                },
+                "analytics": {
+                  "onTap": "meal_item_tapped",
+                  "props": {
+                    "id": "${item.idMeal}"
+                  }
+                }
+              }
+            }
+          ],
+          "actions": {},
+          "analytics": {
+            "onImpression": "home_impression",
+            "props": {}
+          }
+        }
+      },
+      {
+        "id": "detailScreen",
+        "title": "Meal Detail",
+        "dataSources": [
+          {
+            "id": "detail",
+            "type": "http.getJson",
+            "path": "https://www.themealdb.com/api/json/v1/1/lookup.php?i=${params.id}"
+          }
+        ],
+        "root": {
+          "id": "detailRoot",
+          "type": "Column",
+          "props": {},
+          "children": [
+            {
+              "id": "back",
+              "type": "Button",
+              "props": {
+                "text": "Back"
+              },
+              "children": [],
+              "actions": {
+                "onTap": {
+                  "type": "back",
+                  "params": {}
+                }
+              },
+              "analytics": {
+                "onTap": "back_clicked",
+                "props": {}
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Image",
+              "props": {
+                "url": "${data.detail.meals[0].strMealThumb}",
+                "heightDp": 220
+              }
+            },
+            {
+              "id": "title2",
+              "type": "Text",
+              "props": {
+                "text": "${data.detail.meals[0].strMeal}",
+                "style": "title"
+              },
+              "children": [],
+              "actions": {}
+            },
+            {
+              "id": "sp2",
+              "type": "Spacer",
+              "props": {
+                "heightDp": 8
+              },
+              "children": [],
+              "actions": {}
+            },
+            {
+              "id": "instructions",
+              "type": "Text",
+              "props": {
+                "text": "${data.detail.meals[0].strInstructions}"
+              },
+              "children": [],
+              "actions": {}
+            }
+          ],
+          "actions": {},
+          "analytics": {
+            "onImpression": "detail_impression",
+            "props": {}
+          }
+        }
+      }
+    ]
+  }
+}
