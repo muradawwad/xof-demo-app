@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { Palette } from './components/Palette';
 import { RoutesPanel } from './components/RoutesPanel';
 import { DataSourcesPanel } from './components/DataSourcesPanel';
+import { ImportPanel } from './components/ImportPanel';
 import { Canvas } from './components/Canvas';
 import { Inspector } from './components/Inspector';
 import { JsonPreview } from './components/JsonPreview';
+import { MobilePreview } from './components/MobilePreview';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { useBuilderStore } from './state/store';
 import { findNodeById } from './utils/nodeHelpers';
@@ -196,6 +198,9 @@ function App() {
             <Grid container spacing={2}>
             <Grid item xs={12} md={3}>
               <Paper sx={{ p: 2, mb: 2 }}>
+                <ImportPanel />
+              </Paper>
+              <Paper sx={{ p: 2, mb: 2 }}>
                 <RoutesPanel />
               </Paper>
               <Paper sx={{ p: 2, mb: 2 }}>
@@ -206,8 +211,14 @@ function App() {
               </Paper>
             </Grid>
             <Grid item xs={12} md={6}>
-              <Paper sx={{ p: 2, minHeight: 400 }}>
+              <Paper sx={{ p: 2, mb: 2, minHeight: 400 }}>
                 <Canvas />
+              </Paper>
+              <Paper sx={{ p: 2, minHeight: 400, maxHeight: 600, overflow: 'auto' }}>
+                <Typography variant="subtitle2" gutterBottom sx={{ mb: 1, fontWeight: 'bold' }}>
+                  📱 Mobile Preview
+                </Typography>
+                <MobilePreview />
               </Paper>
             </Grid>
             <Grid item xs={12} md={3}>

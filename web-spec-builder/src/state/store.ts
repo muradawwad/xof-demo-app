@@ -8,6 +8,7 @@ export interface BuilderState {
   selectedScreenId?: string;
   selectNode: (id?: string) => void;
   selectScreen: (id?: string) => void;
+  updateEnvelope: (envelope: FeatureEnvelope) => void;
   updatePayload: (payload: FeatureSpec) => void;
   updateRoutes: (routes: RouteSpec[]) => void;
   updateScreens: (screens: ScreenSpec[]) => void;
@@ -37,6 +38,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   selectedScreenId: undefined,
   selectNode: (id) => set({ selectedNodeId: id }),
   selectScreen: (id) => set({ selectedScreenId: id }),
+  updateEnvelope: (envelope) => set({ envelope, selectedNodeId: undefined, selectedScreenId: envelope.payload.screens[0]?.id }),
   updatePayload: (payload) => set(state => ({ envelope: { ...state.envelope, payload } })),
   updateRoutes: (routes) => set(state => ({ envelope: { ...state.envelope, payload: { ...state.envelope.payload, routes } } })),
   updateScreens: (screens) => set(state => ({ envelope: { ...state.envelope, payload: { ...state.envelope.payload, screens } } })),
