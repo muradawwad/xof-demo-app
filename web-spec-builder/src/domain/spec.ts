@@ -14,8 +14,30 @@ export interface FeatureEnvelope {
 }
 
 export interface FeatureSpec {
+  config?: FeatureConfig | null;
   routes: RouteSpec[];
   screens: ScreenSpec[];
+}
+
+export interface FeatureConfig {
+  theme?: FeatureTheme | null;
+  strings?: Record<string, string>;
+  styles?: Record<string, ComponentStyle>;
+}
+
+export interface FeatureTheme {
+  primaryColor?: string | null;
+  secondaryColor?: string | null;
+  backgroundColor?: string | null;
+  surfaceColor?: string | null;
+}
+
+export interface ComponentStyle {
+  fontSize?: number | null;
+  fontWeight?: string | null;
+  color?: string | null;
+  padding?: number | null;
+  elevation?: number | null;
 }
 
 export interface RouteSpec {

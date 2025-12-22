@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { FeatureEnvelope, FeatureSpec, NodeSpec, RouteSpec, ScreenSpec, DataSourceSpec } from '../domain/spec';
+import { FeatureEnvelope, FeatureSpec, NodeSpec, RouteSpec, ScreenSpec, DataSourceSpec, FeatureConfig } from '../domain/spec';
 import { createNode, addChildNode, updateNode, deleteNode, moveNode } from '../utils/nodeHelpers';
 
 export interface BuilderState {
@@ -10,6 +10,7 @@ export interface BuilderState {
   selectScreen: (id?: string) => void;
   updateEnvelope: (envelope: FeatureEnvelope) => void;
   updatePayload: (payload: FeatureSpec) => void;
+  updateConfig: (config: FeatureConfig | null) => void;
   updateRoutes: (routes: RouteSpec[]) => void;
   updateScreens: (screens: ScreenSpec[]) => void;
   updateDataSources: (screenId: string, dataSources: DataSourceSpec[]) => void;
@@ -40,6 +41,15 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   selectScreen: (id) => set({ selectedScreenId: id }),
   updateEnvelope: (envelope) => set({ envelope, selectedNodeId: undefined, selectedScreenId: envelope.payload.screens[0]?.id }),
   updatePayload: (payload) => set(state => ({ envelope: { ...state.envelope, payload } })),
+  updateConfig: (config) => set(state => ({ 
+    envelope: { 
+      ...state.envelope, 
+      payload: { 
+        ...state.envelope.payload, 
+        config: config || undefined 
+      } 
+    } 
+  })),
   updateRoutes: (routes) => set(state => ({ envelope: { ...state.envelope, payload: { ...state.envelope.payload, routes } } })),
   updateScreens: (screens) => set(state => ({ envelope: { ...state.envelope, payload: { ...state.envelope.payload, screens } } })),
   updateDataSources: (screenId, dataSources) =>

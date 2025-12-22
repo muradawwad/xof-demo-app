@@ -5,6 +5,7 @@ import { Palette } from './components/Palette';
 import { RoutesPanel } from './components/RoutesPanel';
 import { DataSourcesPanel } from './components/DataSourcesPanel';
 import { ImportPanel } from './components/ImportPanel';
+import { ConfigPanel } from './components/ConfigPanel';
 import { Canvas } from './components/Canvas';
 import { Inspector } from './components/Inspector';
 import { JsonPreview } from './components/JsonPreview';
@@ -196,20 +197,23 @@ function App() {
               FoF Spec Builder
             </Typography>
             <Grid container spacing={2}>
-            <Grid item xs={12} md={3}>
-              <Paper sx={{ p: 2, mb: 2 }}>
-                <ImportPanel />
-              </Paper>
-              <Paper sx={{ p: 2, mb: 2 }}>
-                <RoutesPanel />
-              </Paper>
-              <Paper sx={{ p: 2, mb: 2 }}>
-                <DataSourcesPanel />
-              </Paper>
-              <Paper sx={{ p: 2, mb: 2 }}>
-                <Palette />
-              </Paper>
-            </Grid>
+                <Grid item xs={12} md={3}>
+                  <Paper sx={{ p: 2, mb: 2 }}>
+                    <ImportPanel />
+                  </Paper>
+                  <Paper sx={{ p: 2, mb: 2 }}>
+                    <ConfigPanel />
+                  </Paper>
+                  <Paper sx={{ p: 2, mb: 2 }}>
+                    <RoutesPanel />
+                  </Paper>
+                  <Paper sx={{ p: 2, mb: 2 }}>
+                    <DataSourcesPanel />
+                  </Paper>
+                  <Paper sx={{ p: 2, mb: 2 }}>
+                    <Palette />
+                  </Paper>
+                </Grid>
             <Grid item xs={12} md={6}>
               <Paper sx={{ p: 2, mb: 2, minHeight: 400 }}>
                 <Canvas />
