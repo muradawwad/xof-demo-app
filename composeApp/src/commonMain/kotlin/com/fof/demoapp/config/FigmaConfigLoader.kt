@@ -87,7 +87,7 @@ class FigmaConfigLoader(
             val modeKey = variable.valuesByMode.keys.firstOrNull() ?: continue
             val value = variable.valuesByMode[modeKey]
             
-            val color = parseFigmaColor(value) ?: continue
+            val color = value?.let { parseFigmaColor(it) } ?: continue
 
             when {
                 name.contains("primary") && !name.contains("on") -> primary = color
@@ -157,4 +157,5 @@ data class FigmaVariable(
     val type: String,
     val valuesByMode: Map<String, JsonElement>
 )
+
 

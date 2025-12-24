@@ -89,3 +89,4 @@ PY
 - **Detail shows null/empty**: verify action params resolve (`BindingResolver`), and TheMealDB returns data for `id`.
 - **Network host change**: update `networkConfig.allowedHosts` in `AppRoot` and envelope URLs.
 
+

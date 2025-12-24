@@ -149,3 +149,4 @@ Compared to `meal_demo_envelope.json`:
 
 **Note**: The checksum may need to be recomputed using Kotlin's actual serialization if there are any validation issues. Use the web spec builder for the most accurate checksum computation.
 
+

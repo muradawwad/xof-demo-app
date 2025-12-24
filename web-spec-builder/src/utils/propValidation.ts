@@ -193,3 +193,4 @@ export function getValidPropNames(componentType: string): string[] {
   return Object.keys(COMPONENT_PROP_SCHEMAS[componentType] || {});
 }
 
+

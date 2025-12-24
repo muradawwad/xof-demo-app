@@ -16,7 +16,6 @@ import com.fof.engine.runtime.EngineAction
 import com.fof.engine.spec.ActionSpec
 import com.fof.engine.spec.NodeSpec
 import com.fof.network.NetworkConfig
-import com.fof.network.ktor.KtorHttpClientFactory
 import com.fof.renderer.compose.ComponentRegistry
 import com.fof.renderer.compose.RenderContext
 import com.fof.renderer.compose.RenderNode
@@ -35,7 +34,7 @@ fun AppRoot(bytesStore: BytesStore, deepLink: String? = null) {
             enableLogging = true
         )
     }
-    val httpClient = remember { KtorHttpClientFactory.create(networkConfig) }
+    val httpClient = remember { PlatformHttpClient.create(networkConfig) }
     val engine = remember(bytesStore, httpClient) {
         FeatureEngine(
             bytesStore = bytesStore,

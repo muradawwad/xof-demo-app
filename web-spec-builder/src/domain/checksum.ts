@@ -11,3 +11,4 @@ export async function computeChecksum(payload: FeatureSpec): Promise<string> {
   return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+
