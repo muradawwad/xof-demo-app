@@ -6,6 +6,7 @@ import { RoutesPanel } from './components/RoutesPanel';
 import { DataSourcesPanel } from './components/DataSourcesPanel';
 import { ImportPanel } from './components/ImportPanel';
 import { ConfigPanel } from './components/ConfigPanel';
+import { FigmaImportPanel } from './components/FigmaImportPanel';
 import { Canvas } from './components/Canvas';
 import { Inspector } from './components/Inspector';
 import { JsonPreview } from './components/JsonPreview';
@@ -198,6 +199,7 @@ function App() {
             </Typography>
             <Grid container spacing={2}>
                 <Grid item xs={12} md={3}>
+                  <FigmaImportPanel />
                   <Paper sx={{ p: 2, mb: 2 }}>
                     <ImportPanel />
                   </Paper>
