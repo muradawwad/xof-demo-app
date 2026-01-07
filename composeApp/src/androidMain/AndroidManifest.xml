@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="FOF Demo"
+        android:label="XOF Demo"
         android:allowBackup="true"
         android:supportsRtl="true">
         <activity
@@ -11,13 +11,13 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
 
-            <!-- Deep link: fof://meal/{id} -->
+            <!-- Deep link: xof://meal/{id} -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
 
-                <data android:scheme="fof"/>
+                <data android:scheme="xof"/>
             </intent-filter>
         </activity>
     </application>

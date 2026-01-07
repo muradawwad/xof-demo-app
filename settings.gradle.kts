@@ -13,23 +13,23 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "fof-demo-app"
+rootProject.name = "xof-demo-app"
 include(":composeApp")
 
 // Composite builds: if sibling projects exist
 val parent = settingsDir.parentFile
 listOf(
-    "fof-engine-spec",
-    "fof-engine-runtime",
-    "fof-engine-navigation",
-    "fof-engine-analytics",
-    "fof-engine-data",
-    "fof-engine-core",
-    "fof-renderer-compose",
-    "fof-network-api",
-    "fof-network-ktor",
-    "fof-network-retrofit-android",
-    "fof-network-urlsession-ios"
+    "xof-engine-spec",
+    "xof-engine-runtime",
+    "xof-engine-navigation",
+    "xof-engine-analytics",
+    "xof-engine-data",
+    "xof-engine-core",
+    "xof-renderer-compose",
+    "xof-network-api",
+    "xof-network-ktor",
+    "xof-network-retrofit-android",
+    "xof-network-urlsession-ios"
 ).forEach { n ->
     val f = File(parent, n)
     if (f.exists()) includeBuild(f)

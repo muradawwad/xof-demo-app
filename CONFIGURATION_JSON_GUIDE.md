@@ -137,7 +137,7 @@ The checksum is computed from the `payload` JSON, so any changes require a new c
 You can use the web spec builder or compute it programmatically:
 
 ```kotlin
-import com.fof.engine.spec.SpecCodec
+import com.xof.engine.spec.SpecCodec
 
 val envelope = // ... load your envelope
 val checksum = SpecCodec.computeChecksum(envelope.payload)
@@ -149,8 +149,8 @@ Or use the web spec builder's export feature which automatically computes checks
 ## 📋 Current Status
 
 ### Existing Files (No Changes Needed)
-- ✅ `composeApp/src/androidMain/assets/fof/feature/meal_demo_envelope.json`
-- ✅ `composeApp/src/iosMain/resources/fof/feature/meal_demo_envelope.json`
+- ✅ `composeApp/src/androidMain/assets/xof/feature/meal_demo_envelope.json`
+- ✅ `composeApp/src/iosMain/resources/xof/feature/meal_demo_envelope.json`
 
 These files work as-is. The `config` field is completely optional.
 

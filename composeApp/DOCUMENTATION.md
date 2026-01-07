@@ -2,12 +2,12 @@
 
 ## Overview
 
-The `composeApp` module is a demo application that demonstrates the FoF engine in action. It loads a feature specification from bundled assets and renders it using Compose Multiplatform.
+The `composeApp` module is a demo application that demonstrates the XoF engine in action. It loads a feature specification from bundled assets and renders it using Compose Multiplatform.
 
 ## Purpose
 
 This demo app:
-- Shows how to integrate the FoF engine
+- Shows how to integrate the XoF engine
 - Demonstrates feature specification loading
 - Provides examples of UI rendering
 - Shows deep link handling
@@ -19,21 +19,21 @@ This demo app:
 composeApp/
 ├── src/
 │   ├── commonMain/
-│   │   └── kotlin/com/fof/demoapp/
+│   │   └── kotlin/com/xof/demoapp/
 │   │       └── AppRoot.kt          # Main app composable
 │   ├── androidMain/
-│   │   ├── kotlin/com/fof/demoapp/
+│   │   ├── kotlin/com/xof/demoapp/
 │   │   │   ├── MainActivity.kt    # Android entry point
 │   │   │   └── AndroidAssetsBytesStore.kt
 │   │   └── assets/
-│   │       └── fof/feature/
+│   │       └── xof/feature/
 │   │           └── meal_demo_envelope.json
 │   └── iosMain/
-│       ├── kotlin/com/fof/demoapp/
+│       ├── kotlin/com/xof/demoapp/
 │       │   ├── MainViewController.kt
 │       │   └── IosBundleBytesStore.kt
 │       └── resources/
-│           └── fof/feature/
+│           └── xof/feature/
 │               └── meal_demo_envelope.json
 ```
 
@@ -41,7 +41,7 @@ composeApp/
 
 ### AppRoot
 
-**Location**: `src/commonMain/kotlin/com/fof/demoapp/AppRoot.kt`
+**Location**: `src/commonMain/kotlin/com/xof/demoapp/AppRoot.kt`
 
 Main composable that sets up and uses the FeatureEngine.
 
@@ -79,7 +79,7 @@ val engine = remember(bytesStore, httpClient) {
 LaunchedEffect(Unit) {
     try {
         engine.boot(
-            envelopePath = "fof/feature/meal_demo_envelope.json",
+            envelopePath = "xof/feature/meal_demo_envelope.json",
             initialRouteId = "home"
         )
         deepLink?.let { engine.handleDeepLink(it) }
@@ -156,7 +156,7 @@ The app supports deep links:
 
 ```bash
 # Android
-adb shell am start -a android.intent.action.VIEW -d "fof://meal/52772" com.fof.demoapp
+adb shell am start -a android.intent.action.VIEW -d "xof://meal/52772" com.xof.demoapp
 
 # iOS
 # Configure URL scheme in Info.plist
@@ -177,9 +177,9 @@ Open in Xcode and run on simulator or device.
 
 ## Dependencies
 
-- `fof-engine-core`: FeatureEngine
-- `fof-renderer-compose`: UI rendering
-- `fof-network-ktor`: HTTP client
+- `xof-engine-core`: FeatureEngine
+- `xof-renderer-compose`: UI rendering
+- `xof-network-ktor`: HTTP client
 - `compose`: Compose Multiplatform
 - `compose.material3`: Material 3 components
 
@@ -188,13 +188,13 @@ Open in Xcode and run on simulator or device.
 To create your own feature:
 
 1. **Create Feature Envelope**: Define routes, screens, and UI in JSON
-2. **Add to Assets**: Place envelope in `assets/fof/feature/` (Android) or `resources/fof/feature/` (iOS)
+2. **Add to Assets**: Place envelope in `assets/xof/feature/` (Android) or `resources/xof/feature/` (iOS)
 3. **Update Boot Path**: Change `envelopePath` in AppRoot
 4. **Configure Network**: Update `allowedHosts` for your APIs
 
 ## Example Feature Envelope
 
-See `composeApp/src/androidMain/assets/fof/feature/meal_demo_envelope.json` for a complete example.
+See `composeApp/src/androidMain/assets/xof/feature/meal_demo_envelope.json` for a complete example.
 
 ## Best Practices
 
@@ -206,6 +206,6 @@ See `composeApp/src/androidMain/assets/fof/feature/meal_demo_envelope.json` for 
 
 ---
 
-*Last updated: Based on FoF Engine v1.0*
+*Last updated: Based on XoF Engine v1.0*
 
 

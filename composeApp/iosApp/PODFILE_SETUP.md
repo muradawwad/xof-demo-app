@@ -12,9 +12,9 @@ This error occurs because CocoaPods needs an Xcode project to link the framework
 2. **File → New → Project**
 3. **iOS → App**
 4. **Configure:**
-   - Product Name: `FoFDemoApp`
+   - Product Name: `XoFDemoApp`
    - Team: Your Apple Developer Team (or "None" for simulator)
-   - Organization Identifier: `com.fof`
+   - Organization Identifier: `com.xof`
    - Interface: **SwiftUI**
    - Language: **Swift**
    - Storage: None
@@ -27,10 +27,10 @@ After creating the project, uncomment the project line in the Podfile:
 
 ```ruby
 # Change this:
-# project 'FoFDemoApp.xcodeproj'
+# project 'XoFDemoApp.xcodeproj'
 
 # To this:
-project 'FoFDemoApp.xcodeproj'
+project 'XoFDemoApp.xcodeproj'
 ```
 
 Or if your project has a different name, update it accordingly.
@@ -47,7 +47,7 @@ pod install
 **Important:** Always open the `.xcworkspace` file, not the `.xcodeproj`:
 
 ```bash
-open composeApp/iosApp/FoFDemoApp.xcworkspace
+open composeApp/iosApp/XoFDemoApp.xcworkspace
 ```
 
 ## Alternative: Manual Framework Linking
@@ -62,7 +62,7 @@ If you prefer not to use CocoaPods, you can manually link the framework:
 2. In Xcode:
    - Drag `composeApp/build/bin/iosSimulatorArm64/debugFramework/ComposeApp.framework` into your project
    - Check "Copy items if needed"
-   - Add to target: `FoFDemoApp`
+   - Add to target: `XoFDemoApp`
 
 3. In Build Settings:
    - Add Framework Search Path: `$(SRCROOT)/../build/bin/iosSimulatorArm64/debugFramework`
@@ -78,7 +78,7 @@ After creating the Xcode project, you can run:
 cd composeApp/iosApp
 # Uncomment the project line in Podfile first, then:
 pod install
-open FoFDemoApp.xcworkspace
+open XoFDemoApp.xcworkspace
 ```
 
 

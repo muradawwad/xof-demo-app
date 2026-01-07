@@ -46,8 +46,8 @@ kotlin {
 
     // CocoaPods configuration for easier iOS integration
     cocoapods {
-        summary = "FoF Demo App Shared Framework"
-        homepage = "https://github.com/your-org/fof"
+        summary = "XoF Demo App Shared Framework"
+        homepage = "https://github.com/your-org/xof"
         version = "1.0"
         ios.deploymentTarget = "15.0"
         framework {
@@ -66,44 +66,44 @@ kotlin {
                 implementation(compose.components.resources)
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
-                implementation("com.fof:fof-engine-core:0.1.0")
-                implementation("com.fof:fof-renderer-compose:0.1.0")
-                implementation("com.fof:fof-engine-analytics:0.1.0")
-                implementation("com.fof:fof-engine-navigation:0.1.0")
-                implementation("com.fof:fof-engine-data:0.1.0")
+                implementation("com.xof:xof-engine-core:0.1.0")
+                implementation("com.xof:xof-renderer-compose:0.1.0")
+                implementation("com.xof:xof-engine-analytics:0.1.0")
+                implementation("com.xof:xof-engine-navigation:0.1.0")
+                implementation("com.xof:xof-engine-data:0.1.0")
             }
         }
         val androidMain by getting {
             dependencies {
                 implementation("androidx.activity:activity-compose:1.9.3")
-                implementation("com.fof:fof-network-ktor:0.1.0")
+                implementation("com.xof:xof-network-ktor:0.1.0")
             }
         }
         // iOS source sets share dependencies
         val iosSimulatorArm64Main by getting {
             dependencies {
-                implementation("com.fof:fof-network-urlsession-ios:0.1.0")
+                implementation("com.xof:xof-network-urlsession-ios:0.1.0")
             }
         }
         val iosArm64Main by getting {
             dependencies {
-                implementation("com.fof:fof-network-urlsession-ios:0.1.0")
+                implementation("com.xof:xof-network-urlsession-ios:0.1.0")
             }
         }
         val iosX64Main by getting {
             dependencies {
-                implementation("com.fof:fof-network-urlsession-ios:0.1.0")
+                implementation("com.xof:xof-network-urlsession-ios:0.1.0")
             }
         }
     }
 }
 
 android {
-    namespace = "com.fof.demoapp"
+    namespace = "com.xof.demoapp"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.fof.demoapp"
+        applicationId = "com.xof.demoapp"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

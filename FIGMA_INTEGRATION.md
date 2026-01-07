@@ -1,12 +1,12 @@
-# Figma Integration Guide for FoF
+# Figma Integration Guide for XoF
 
-This guide explains how to integrate Figma design tokens and designs with the FoF (Feature on Feature) system.
+This guide explains how to integrate Figma design tokens and designs with the XoF (Feature on Feature) system.
 
 ## Table of Contents
 1. [Overview](#overview)
 2. [Getting a Figma API Token](#getting-a-figma-api-token)
 3. [Fetching Design Tokens from Figma](#fetching-design-tokens-from-figma)
-4. [Converting Figma Tokens to FoF Config](#converting-figma-tokens-to-fof-config)
+4. [Converting Figma Tokens to XoF Config](#converting-figma-tokens-to-xof-config)
 5. [Web Builder Integration](#web-builder-integration)
 6. [Build-Time Integration](#build-time-integration)
 7. [Example: Complete Workflow](#example-complete-workflow)
@@ -16,8 +16,8 @@ This guide explains how to integrate Figma design tokens and designs with the Fo
 ## Overview
 
 Figma integration allows you to:
-- **Sync design tokens** (colors, typography, spacing) from Figma to FoF config
-- **Fetch component designs** from Figma and convert them to FoF JSON specs
+- **Sync design tokens** (colors, typography, spacing) from Figma to XoF config
+- **Fetch component designs** from Figma and convert them to XoF JSON specs
 - **Keep designs in sync** with your mobile app automatically
 
 ### Integration Points
@@ -29,7 +29,7 @@ Figma API (with token)
     ↓
 Token Converter
     ↓
-FoF Config JSON
+XoF Config JSON
     ↓
 Feature Envelope
     ↓
@@ -45,7 +45,7 @@ Mobile App
 1. Go to [Figma Account Settings](https://www.figma.com/settings)
 2. Scroll to **Personal Access Tokens**
 3. Click **Create a new personal access token**
-4. Give it a name (e.g., "FoF Integration")
+4. Give it a name (e.g., "XoF Integration")
 5. Copy the token (you'll only see it once!)
 
 ### Step 2: Store the Token Securely
@@ -182,18 +182,18 @@ export async function fetchFigmaNode(
 
 ---
 
-## Converting Figma Tokens to FoF Config
+## Converting Figma Tokens to XoF Config
 
 ### Color Tokens
 
 ```typescript
-// web-spec-builder/src/utils/figmaToFof.ts
+// web-spec-builder/src/utils/figmaToXof.ts
 
 import { FigmaVariable } from './figmaApi';
 import { FeatureConfig, FeatureTheme, ComponentStyle } from '../domain/spec';
 
 /**
- * Convert Figma color variables to FoF theme
+ * Convert Figma color variables to XoF theme
  */
 export function convertFigmaColorsToTheme(
   variables: FigmaVariable[]
@@ -247,7 +247,7 @@ function figmaColorToHex(color: { r: number; g: number; b: number; a?: number })
 
 ```typescript
 /**
- * Convert Figma typography variables to FoF styles
+ * Convert Figma typography variables to XoF styles
  */
 export function convertFigmaTypographyToStyles(
   variables: FigmaVariable[]
@@ -281,7 +281,7 @@ export function convertFigmaTypographyToStyles(
     if (property.includes('size') || property.includes('fontsize')) {
       styleGroups[styleName].fontSize = Math.round(value);
     } else if (property.includes('weight')) {
-      styleGroups[styleName].fontWeight = mapFigmaWeightToFoF(value);
+      styleGroups[styleName].fontWeight = mapFigmaWeightToXoF(value);
     }
   }
 
@@ -298,9 +298,9 @@ export function convertFigmaTypographyToStyles(
 }
 
 /**
- * Map Figma font weight to FoF weight string
+ * Map Figma font weight to XoF weight string
  */
-function mapFigmaWeightToFoF(weight: number): string {
+function mapFigmaWeightToXoF(weight: number): string {
   if (weight <= 300) return 'light';
   if (weight <= 400) return 'normal';
   if (weight <= 500) return 'medium';
@@ -314,7 +314,7 @@ function mapFigmaWeightToFoF(weight: number): string {
 
 ```typescript
 /**
- * Convert Figma spacing variables to FoF component styles
+ * Convert Figma spacing variables to XoF component styles
  */
 export function convertFigmaSpacingToStyles(
   variables: FigmaVariable[]
@@ -353,9 +353,9 @@ export function convertFigmaSpacingToStyles(
 
 ```typescript
 /**
- * Convert all Figma variables to FoF FeatureConfig
+ * Convert all Figma variables to XoF FeatureConfig
  */
-export function convertFigmaToFofConfig(
+export function convertFigmaToXofConfig(
   variables: FigmaVariable[]
 ): FeatureConfig {
   const theme = convertFigmaColorsToTheme(variables);
@@ -389,7 +389,7 @@ import { useState } from 'react';
 import { Button, TextField, Paper, Typography, Stack, Alert } from '@mui/material';
 import { useBuilderStore } from '../state/store';
 import { fetchFigmaVariables, fetchFigmaFile } from '../utils/figmaApi';
-import { convertFigmaToFofConfig } from '../utils/figmaToFof';
+import { convertFigmaToXofConfig } from '../utils/figmaToXof';
 
 export function FigmaImportPanel() {
   const [fileKey, setFileKey] = useState('');
@@ -411,11 +411,11 @@ export function FigmaImportPanel() {
       // Fetch variables from Figma
       const variables = await fetchFigmaVariables(fileKey, token);
       
-      // Convert to FoF config
-      const fofConfig = convertFigmaToFofConfig(variables);
+      // Convert to XoF config
+      const xofConfig = convertFigmaToXofConfig(variables);
       
       // Update the builder store
-      updateConfig(fofConfig);
+      updateConfig(xofConfig);
       
       alert('Figma tokens imported successfully!');
     } catch (err) {
@@ -493,11 +493,11 @@ import { FigmaImportPanel } from './components/FigmaImportPanel';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fetchFigmaVariables } from './utils/figmaApi';
-import { convertFigmaToFofConfig } from './utils/figmaToFof';
+import { convertFigmaToXofConfig } from './utils/figmaToXof';
 
 const FIGMA_FILE_KEY = process.env.FIGMA_FILE_KEY || '';
 const FIGMA_TOKEN = process.env.FIGMA_TOKEN || '';
-const OUTPUT_PATH = path.join(__dirname, '../composeApp/src/androidMain/assets/fof/feature/figma_tokens_config.json');
+const OUTPUT_PATH = path.join(__dirname, '../composeApp/src/androidMain/assets/xof/feature/figma_tokens_config.json');
 
 async function syncFigmaTokens() {
   if (!FIGMA_FILE_KEY || !FIGMA_TOKEN) {
@@ -511,13 +511,13 @@ async function syncFigmaTokens() {
     
     console.log(`Found ${variables.length} variables`);
     
-    console.log('Converting to FoF config...');
-    const fofConfig = convertFigmaToFofConfig(variables);
+    console.log('Converting to XoF config...');
+    const xofConfig = convertFigmaToXofConfig(variables);
     
     console.log('Writing config file...');
     fs.writeFileSync(
       OUTPUT_PATH,
-      JSON.stringify(fofConfig, null, 2)
+      JSON.stringify(xofConfig, null, 2)
     );
     
     console.log(`✅ Config written to ${OUTPUT_PATH}`);
@@ -577,7 +577,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add composeApp/src/androidMain/assets/fof/feature/figma_tokens_config.json
+          git add composeApp/src/androidMain/assets/xof/feature/figma_tokens_config.json
           git commit -m "Update Figma tokens" || exit 0
           git push
 ```
@@ -634,12 +634,12 @@ The imported config will be available in your feature envelope:
 
 ---
 
-## Advanced: Converting Figma Components to FoF Specs
+## Advanced: Converting Figma Components to XoF Specs
 
-For converting entire Figma designs to FoF JSON specs, you would:
+For converting entire Figma designs to XoF JSON specs, you would:
 
 1. **Fetch node structure** from Figma
-2. **Map Figma components** to FoF components:
+2. **Map Figma components** to XoF components:
    - Frame → Column/Row
    - Text → Text
    - Rectangle → Card/Surface

@@ -1,6 +1,6 @@
-# FoF Component Props Reference
+# XoF Component Props Reference
 
-This document lists all available component types in the FoF (Feature on Feature) engine, along with their valid props, types, and values.
+This document lists all available component types in the XoF (Feature on Feature) engine, along with their valid props, types, and values.
 
 ## Table of Contents
 
@@ -389,6 +389,6 @@ Props that are not listed above for each component will be **ignored** by the en
 
 ---
 
-*Last updated: Based on FoF Engine v1.0*
+*Last updated: Based on XoF Engine v1.0*
 
 

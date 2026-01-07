@@ -1,6 +1,6 @@
-# FoF App Execution Flow - Visual Documentation
+# XoF App Execution Flow - Visual Documentation
 
-This document provides a comprehensive visual guide to how the FoF (Feature on Feature) app works, from launch to UI rendering.
+This document provides a comprehensive visual guide to how the XoF (Feature on Feature) app works, from launch to UI rendering.
 
 ## Table of Contents
 1. [High-Level Overview](#high-level-overview)
@@ -58,7 +58,7 @@ sequenceDiagram
     AppRoot->>Engine: FeatureEngine(bytesStore, analytics, httpClient)
     AppRoot->>AppRoot: remember { defaultAppConfig() }
     AppRoot->>AppRoot: LaunchedEffect { engine.boot() }
-    AppRoot->>BytesStore: read("fof/feature/meal_demo_with_config_envelope.json")
+    AppRoot->>BytesStore: read("xof/feature/meal_demo_with_config_envelope.json")
     Note over BytesStore: Reading JSON file:<br/>featureId: "meal-demo-with-config"<br/>specVersion: 1<br/>minEngineVersion: 1
     BytesStore-->>AppRoot: ByteArray (JSON content)
 ```
@@ -85,7 +85,7 @@ flowchart TD
     I -->|No| K[Build internal maps]
     K --> L["screenById: {<br/>'homeScreen' → ScreenSpec,<br/>'detailScreen' → ScreenSpec<br/>}"]
     K --> M["routeToScreen: {<br/>'home' → 'homeScreen',<br/>'detail' → 'detailScreen'<br/>}"]
-    K --> N["routeDefs: [<br/>RouteDef('home', '/', ['fof://home']),<br/>RouteDef('detail', '/meal/{id}', ['fof://meal/{id}'])<br/>]"]
+    K --> N["routeDefs: [<br/>RouteDef('home', '/', ['xof://home']),<br/>RouteDef('detail', '/meal/{id}', ['xof://meal/{id}'])<br/>]"]
     L --> O[Initialize NavStack]
     M --> O
     N --> O
@@ -789,7 +789,7 @@ LaunchedEffect(Unit) {
 ### T3: Engine Boot (Lines 49-57)
 ```
 LaunchedEffect(Unit) {
-  engine.boot("fof/feature/meal_demo_with_config_envelope.json", "home")
+  engine.boot("xof/feature/meal_demo_with_config_envelope.json", "home")
     ├─> BytesStore.read(envelopePath)          // Read JSON file
     ├─> SpecCodec.decodeEnvelope(text)         // Parse JSON
     ├─> SpecValidator.validate(envelope)       // Validate structure
@@ -1061,13 +1061,13 @@ AppThemeProvider(config = appConfig) {
         "id": "home",
         "screenId": "homeScreen",
         "path": "/",
-        "deepLinks": ["fof://home"]
+        "deepLinks": ["xof://home"]
       },
       {
         "id": "detail",
         "screenId": "detailScreen",
         "path": "/meal/{id}",
-        "deepLinks": ["fof://meal/{id}"]
+        "deepLinks": ["xof://meal/{id}"]
       }
     ],
     "screens": [
@@ -1160,7 +1160,7 @@ FeatureEnvelope
 
 ## Summary
 
-The FoF app follows this execution flow:
+The XoF app follows this execution flow:
 
 1. **Launch**: App starts, MainActivity creates AppRoot
 2. **Initialize**: FeatureEngine, NetworkConfig, HttpClient created

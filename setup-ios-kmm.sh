@@ -55,8 +55,8 @@ echo ""
 
 # Step 3: Check if Xcode project exists
 IOS_APP_DIR="composeApp/iosApp"
-XCWORKSPACE="$IOS_APP_DIR/FoFDemoApp.xcworkspace"
-XCPROJECT="$IOS_APP_DIR/FoFDemoApp.xcodeproj"
+XCWORKSPACE="$IOS_APP_DIR/XoFDemoApp.xcworkspace"
+XCPROJECT="$IOS_APP_DIR/XoFDemoApp.xcodeproj"
 
 if [ -d "$XCWORKSPACE" ] || [ -d "$XCPROJECT" ]; then
     echo "📱 Step 3: Xcode project found!"
@@ -92,9 +92,9 @@ else
     echo "2. File → New → Project"
     echo "3. iOS → App"
     echo "4. Configure:"
-    echo "   - Product Name: FoFDemoApp"
+    echo "   - Product Name: XoFDemoApp"
     echo "   - Team: Your Apple Developer Team"
-    echo "   - Organization Identifier: com.fof"
+    echo "   - Organization Identifier: com.xof"
     echo "   - Interface: SwiftUI"
     echo "   - Language: Swift"
     echo "   - Save location: $IOS_APP_DIR"
@@ -105,7 +105,7 @@ else
     echo "Or manually install CocoaPods:"
     echo "   cd $IOS_APP_DIR"
     echo "   pod install"
-    echo "   open FoFDemoApp.xcworkspace"
+    echo "   open XoFDemoApp.xcworkspace"
 fi
 
 echo ""

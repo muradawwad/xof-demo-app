@@ -1,12 +1,12 @@
-# FoF Configuration Architecture
+# XoF Configuration Architecture
 
 ## Overview
 
-This document outlines where and how to handle different types of app configuration (strings, styles, themes, fonts, etc.) in the FoF architecture.
+This document outlines where and how to handle different types of app configuration (strings, styles, themes, fonts, etc.) in the XoF architecture.
 
 ## Configuration Layers
 
-The FoF architecture uses a **three-layer configuration approach**:
+The XoF architecture uses a **three-layer configuration approach**:
 
 1. **App-Level Config** (App-specific, platform-aware)
 2. **Renderer-Level Config** (Rendering defaults, theme system)
@@ -15,14 +15,14 @@ The FoF architecture uses a **three-layer configuration approach**:
 ```
 ┌─────────────────────────────────────┐
 │   App-Level Config                  │  ← App-specific settings
-│   (composeApp or fof-app-config)     │     - App theme
+│   (composeApp or xof-app-config)     │     - App theme
 │                                      │     - App-wide strings
 │                                      │     - Platform fonts
 └─────────────────────────────────────┘
               ↓
 ┌─────────────────────────────────────┐
 │   Renderer-Level Config             │  ← Rendering defaults
-│   (fof-renderer-compose)            │     - Component styles
+│   (xof-renderer-compose)            │     - Component styles
 │                                      │     - Default typography
 │                                      │     - Color schemes
 └─────────────────────────────────────┘
@@ -37,7 +37,7 @@ The FoF architecture uses a **three-layer configuration approach**:
 
 ## 1. App-Level Configuration
 
-**Location**: `composeApp/src/commonMain/kotlin/com/fof/demoapp/config/` (or new `fof-app-config` module)
+**Location**: `composeApp/src/commonMain/kotlin/com/xof/demoapp/config/` (or new `xof-app-config` module)
 
 ### Purpose
 - App-wide theme configuration
@@ -50,7 +50,7 @@ The FoF architecture uses a **three-layer configuration approach**:
 #### Create AppConfig.kt
 
 ```kotlin
-package com.fof.demoapp.config
+package com.xof.demoapp.config
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -81,7 +81,7 @@ data class FontConfig(
 
 // String resources
 data class StringResources(
-    val appName: String = "FoF App",
+    val appName: String = "XoF App",
     val loading: String = "Loading...",
     val error: String = "An error occurred",
     // Add more as needed
@@ -105,7 +105,7 @@ fun defaultAppConfig(): AppConfig = AppConfig(
 #### Create ThemeProvider.kt
 
 ```kotlin
-package com.fof.demoapp.config
+package com.xof.demoapp.config
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -164,7 +164,7 @@ fun loadAppConfig(): AppConfig {
 
 ## 2. Renderer-Level Configuration
 
-**Location**: `fof-renderer-compose/src/commonMain/kotlin/com/fof/renderer/compose/config/`
+**Location**: `xof-renderer-compose/src/commonMain/kotlin/com/xof/renderer/compose/config/`
 
 ### Purpose
 - Default component styles
@@ -177,7 +177,7 @@ fun loadAppConfig(): AppConfig {
 #### Create RendererConfig.kt
 
 ```kotlin
-package com.fof.renderer.compose.config
+package com.xof.renderer.compose.config
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
@@ -365,7 +365,7 @@ Configuration is resolved with the following priority (highest to lowest):
 **App-Level**: Use Compose Resources for app-wide strings
 ```kotlin
 // composeApp/src/commonMain/composeResources/values/strings.xml
-<string name="app_name">FoF App</string>
+<string name="app_name">XoF App</string>
 <string name="loading">Loading...</string>
 ```
 

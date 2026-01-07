@@ -1,6 +1,6 @@
-# Deep Link Guide for FoF
+# Deep Link Guide for XoF
 
-This document explains how deep linking works in the FoF (Feature on Feature) project, from URL to screen navigation.
+This document explains how deep linking works in the XoF (Feature on Feature) project, from URL to screen navigation.
 
 ## Table of Contents
 1. [Overview](#overview)
@@ -14,19 +14,19 @@ This document explains how deep linking works in the FoF (Feature on Feature) pr
 
 ## Overview
 
-Deep links allow external apps, websites, or notifications to open specific screens in your FoF app with parameters. The system supports:
+Deep links allow external apps, websites, or notifications to open specific screens in your XoF app with parameters. The system supports:
 
-- **Custom URL schemes** (e.g., `fof://meal/52772`)
+- **Custom URL schemes** (e.g., `xof://meal/52772`)
 - **Parameter extraction** (e.g., `{id}` → `52772`)
-- **Query parameters** (e.g., `fof://meal/52772?category=pasta`)
-- **Multiple patterns per route** (e.g., `fof://meal/{id}` and `fof://food/{id}`)
+- **Query parameters** (e.g., `xof://meal/52772?category=pasta`)
+- **Multiple patterns per route** (e.g., `xof://meal/{id}` and `xof://food/{id}`)
 
 ### Example Deep Links
 
 ```
-fof://home                    → Opens home screen
-fof://meal/52772              → Opens detail screen with id=52772
-fof://meal/52772?category=pasta → Opens detail screen with id=52772 and category=pasta
+xof://home                    → Opens home screen
+xof://meal/52772              → Opens detail screen with id=52772
+xof://meal/52772?category=pasta → Opens detail screen with id=52772 and category=pasta
 ```
 
 ---
@@ -46,20 +46,20 @@ sequenceDiagram
     participant NavStack as NavStack
     participant API as TheMealDB API
     
-    External->>OS: Open URL: fof://meal/52772
+    External->>OS: Open URL: xof://meal/52772
     Note over External,OS: User clicks link or<br/>notification opens app
-    OS->>MainActivity: Intent(ACTION_VIEW, Uri.parse("fof://meal/52772"))
+    OS->>MainActivity: Intent(ACTION_VIEW, Uri.parse("xof://meal/52772"))
     MainActivity->>MainActivity: extractDeepLink(intent)
-    Note over MainActivity: Returns: "fof://meal/52772"
-    MainActivity->>AppRoot: AppRoot(deepLink="fof://meal/52772")
+    Note over MainActivity: Returns: "xof://meal/52772"
+    MainActivity->>AppRoot: AppRoot(deepLink="xof://meal/52772")
     AppRoot->>Engine: engine.boot("meal_demo_with_config_envelope.json", "home")
-    Engine->>Engine: Load routes from JSON:<br/>routes = [<br/>  {id: "home", deepLinks: ["fof://home"]},<br/>  {id: "detail", deepLinks: ["fof://meal/{id}"]}<br/>]
+    Engine->>Engine: Load routes from JSON:<br/>routes = [<br/>  {id: "home", deepLinks: ["xof://home"]},<br/>  {id: "detail", deepLinks: ["xof://meal/{id}"]}<br/>]
     Engine->>Engine: Build routeDefs with deepLinks
-    Note over Engine: routeDefs = [<br/>  RouteDef("home", "/", ["fof://home"]),<br/>  RouteDef("detail", "/meal/{id}", ["fof://meal/{id}"])<br/>]
-    AppRoot->>Engine: engine.handleDeepLink("fof://meal/52772")
-    Engine->>Resolver: DeepLinkResolver.resolve("fof://meal/52772", routeDefs)
-    Resolver->>Resolver: Try pattern "fof://home" → No match
-    Resolver->>Resolver: Try pattern "fof://meal/{id}" → Match!
+    Note over Engine: routeDefs = [<br/>  RouteDef("home", "/", ["xof://home"]),<br/>  RouteDef("detail", "/meal/{id}", ["xof://meal/{id}"])<br/>]
+    AppRoot->>Engine: engine.handleDeepLink("xof://meal/52772")
+    Engine->>Resolver: DeepLinkResolver.resolve("xof://meal/52772", routeDefs)
+    Resolver->>Resolver: Try pattern "xof://home" → No match
+    Resolver->>Resolver: Try pattern "xof://meal/{id}" → Match!
     Resolver->>Resolver: Extract params: {id: "52772"}
     Resolver-->>Engine: NavTarget(routeId="detail", params={id: "52772"})
     Engine->>NavStack: navigate("detail", {id: JsonPrimitive("52772")})
@@ -91,7 +91,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 private fun extractDeepLink(intent: Intent?): String? {
     val data: Uri? = intent?.data
-    return data?.toString()  // Returns "fof://meal/52772"
+    return data?.toString()  // Returns "xof://meal/52772"
 }
 ```
 
@@ -108,11 +108,11 @@ private fun extractDeepLink(intent: Intent?): String? {
     <action android:name="android.intent.action.VIEW"/>
     <category android:name="android.intent.category.DEFAULT"/>
     <category android:name="android.intent.category.BROWSABLE"/>
-    <data android:scheme="fof"/>  <!-- Handles fof:// URLs -->
+    <data android:scheme="xof"/>  <!-- Handles xof:// URLs -->
 </intent-filter>
 ```
 
-This tells Android that your app can handle URLs starting with `fof://`.
+This tells Android that your app can handle URLs starting with `xof://`.
 
 #### Step 3: AppRoot Receives Deep Link
 
@@ -165,8 +165,8 @@ fun resolve(url: String, routes: List<RouteDef>): NavTarget? {
 
 **Pattern Matching Example:**
 ```
-Pattern: "fof://meal/{id}"
-URL:     "fof://meal/52772"
+Pattern: "xof://meal/{id}"
+URL:     "xof://meal/52772"
          ↓
 Match: {id: "52772"}
 ```
@@ -227,7 +227,7 @@ Deep links are defined in the feature envelope JSON:
         "screenId": "homeScreen",
         "path": "/",
         "deepLinks": [
-          "fof://home"
+          "xof://home"
         ]
       },
       {
@@ -235,7 +235,7 @@ Deep links are defined in the feature envelope JSON:
         "screenId": "detailScreen",
         "path": "/meal/{id}",
         "deepLinks": [
-          "fof://meal/{id}"
+          "xof://meal/{id}"
         ]
       }
     ]
@@ -247,22 +247,22 @@ Deep links are defined in the feature envelope JSON:
 
 1. **Static segments**: Must match exactly
    ```
-   fof://home  → Matches "fof://home" only
+   xof://home  → Matches "xof://home" only
    ```
 
 2. **Parameter placeholders**: `{paramName}`
    ```
-   fof://meal/{id}  → Matches "fof://meal/52772" with id="52772"
+   xof://meal/{id}  → Matches "xof://meal/52772" with id="52772"
    ```
 
 3. **Multiple segments**: `/` separated
    ```
-   fof://feature/meal/{id}  → Matches "fof://feature/meal/52772"
+   xof://feature/meal/{id}  → Matches "xof://feature/meal/52772"
    ```
 
 4. **Query parameters**: Supported but extracted separately
    ```
-   fof://meal/52772?category=pasta  → id="52772", category="pasta"
+   xof://meal/52772?category=pasta  → id="52772", category="pasta"
    ```
 
 ### Pattern Matching Rules
@@ -276,12 +276,12 @@ Deep links are defined in the feature envelope JSON:
 
 | Pattern | URL | Match? | Params |
 |---------|-----|--------|--------|
-| `fof://home` | `fof://home` | ✅ | `{}` |
-| `fof://home` | `fof://Home` | ❌ | - |
-| `fof://meal/{id}` | `fof://meal/52772` | ✅ | `{id: "52772"}` |
-| `fof://meal/{id}` | `fof://meal/52772/extra` | ❌ | - |
-| `fof://meal/{id}` | `fof://food/52772` | ❌ | - |
-| `fof://meal/{id}` | `fof://meal/52772?category=pasta` | ✅ | `{id: "52772", category: "pasta"}` |
+| `xof://home` | `xof://home` | ✅ | `{}` |
+| `xof://home` | `xof://Home` | ❌ | - |
+| `xof://meal/{id}` | `xof://meal/52772` | ✅ | `{id: "52772"}` |
+| `xof://meal/{id}` | `xof://meal/52772/extra` | ❌ | - |
+| `xof://meal/{id}` | `xof://food/52772` | ❌ | - |
+| `xof://meal/{id}` | `xof://meal/52772?category=pasta` | ✅ | `{id: "52772", category: "pasta"}` |
 
 ---
 
@@ -306,7 +306,7 @@ Deep links are defined in the feature envelope JSON:
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="fof"/>
+        <data android:scheme="xof"/>
     </intent-filter>
 </activity>
 ```
@@ -315,7 +315,7 @@ Deep links are defined in the feature envelope JSON:
 - `android:exported="true"` - Allows external apps to launch your activity
 - `android.intent.action.VIEW` - Handles VIEW intents (URLs)
 - `android.intent.category.BROWSABLE` - Allows opening from browsers
-- `android:scheme="fof"` - Handles `fof://` URLs
+- `android:scheme="xof"` - Handles `xof://` URLs
 
 #### 2. MainActivity.kt
 
@@ -340,7 +340,7 @@ class MainActivity : ComponentActivity() {
 
     private fun extractDeepLink(intent: Intent?): String? {
         val data: Uri? = intent?.data
-        return data?.toString()  // Returns full URL: "fof://meal/52772"
+        return data?.toString()  // Returns full URL: "xof://meal/52772"
     }
 }
 ```
@@ -357,7 +357,7 @@ For iOS, you would configure URL schemes in `Info.plist`:
     <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-            <string>fof</string>
+            <string>xof</string>
         </array>
     </dict>
 </array>
@@ -371,7 +371,7 @@ And handle in your iOS app delegate or SwiftUI app.
 
 ### Example 1: Simple Deep Link
 
-**URL:** `fof://home`
+**URL:** `xof://home`
 
 **JSON Configuration:**
 ```json
@@ -381,24 +381,24 @@ And handle in your iOS app delegate or SwiftUI app.
       "id": "home",
       "screenId": "homeScreen",
       "path": "/",
-      "deepLinks": ["fof://home"]
+      "deepLinks": ["xof://home"]
     }
   ]
 }
 ```
 
 **Flow:**
-1. User clicks link or app receives `fof://home`
+1. User clicks link or app receives `xof://home`
 2. Android opens MainActivity with Intent containing URI
-3. MainActivity extracts `"fof://home"`
-4. AppRoot passes to `engine.handleDeepLink("fof://home")`
-5. DeepLinkResolver matches pattern `"fof://home"`
+3. MainActivity extracts `"xof://home"`
+4. AppRoot passes to `engine.handleDeepLink("xof://home")`
+5. DeepLinkResolver matches pattern `"xof://home"`
 6. Engine navigates to `routeId="home"`
 7. Home screen is displayed
 
 ### Example 2: Deep Link with Parameter (Real Example from meal_demo_with_config_envelope.json)
 
-**URL:** `fof://meal/52772`
+**URL:** `xof://meal/52772`
 
 **JSON Configuration (from meal_demo_with_config_envelope.json):**
 ```json
@@ -408,7 +408,7 @@ And handle in your iOS app delegate or SwiftUI app.
       "id": "detail",
       "screenId": "detailScreen",
       "path": "/meal/{id}",
-      "deepLinks": ["fof://meal/{id}"]
+      "deepLinks": ["xof://meal/{id}"]
     }
   ],
   "screens": [
@@ -441,14 +441,14 @@ And handle in your iOS app delegate or SwiftUI app.
 
 **Detailed Flow:**
 
-1. **User clicks link or notification:** `fof://meal/52772`
+1. **User clicks link or notification:** `xof://meal/52772`
    - Could be from browser, another app, push notification, etc.
 
 2. **Android OS receives intent:**
    ```kotlin
    Intent(
        action = ACTION_VIEW,
-       data = Uri.parse("fof://meal/52772")
+       data = Uri.parse("xof://meal/52772")
    )
    ```
 
@@ -456,13 +456,13 @@ And handle in your iOS app delegate or SwiftUI app.
    ```kotlin
    private fun extractDeepLink(intent: Intent?): String? {
        val data: Uri? = intent?.data
-       return data?.toString()  // Returns "fof://meal/52772"
+       return data?.toString()  // Returns "xof://meal/52772"
    }
    ```
 
 4. **AppRoot receives deep link:**
    ```kotlin
-   AppRoot(bytesStore = AndroidAssetsBytesStore(this), deepLink = "fof://meal/52772")
+   AppRoot(bytesStore = AndroidAssetsBytesStore(this), deepLink = "xof://meal/52772")
    ```
 
 5. **Engine boots and loads routes:**
@@ -470,27 +470,27 @@ And handle in your iOS app delegate or SwiftUI app.
    engine.boot("meal_demo_with_config_envelope.json", "home")
    // Loads routes:
    // routeDefs = [
-   //   RouteDef("home", "/", ["fof://home"]),
-   //   RouteDef("detail", "/meal/{id}", ["fof://meal/{id}"])
+   //   RouteDef("home", "/", ["xof://home"]),
+   //   RouteDef("detail", "/meal/{id}", ["xof://meal/{id}"])
    // ]
    ```
 
 6. **AppRoot calls handleDeepLink:**
    ```kotlin
-   deepLink?.let { engine.handleDeepLink("fof://meal/52772") }
+   deepLink?.let { engine.handleDeepLink("xof://meal/52772") }
    ```
 
 7. **DeepLinkResolver matches pattern:**
    ```kotlin
-   // DeepLinkResolver.resolve("fof://meal/52772", routeDefs)
-   // Pattern: "fof://meal/{id}"
-   // URL:     "fof://meal/52772"
+   // DeepLinkResolver.resolve("xof://meal/52772", routeDefs)
+   // Pattern: "xof://meal/{id}"
+   // URL:     "xof://meal/52772"
    // 
-   // Split pattern: ["fof:", "", "meal", "{id}"]
-   // Split URL:      ["fof:", "", "meal", "52772"]
+   // Split pattern: ["xof:", "", "meal", "{id}"]
+   // Split URL:      ["xof:", "", "meal", "52772"]
    // 
    // Match:
-   //   "fof:" == "fof:" ✓
+   //   "xof:" == "xof:" ✓
    //   "" == "" ✓
    //   "meal" == "meal" ✓
    //   "{id}" → Extract "52772" as id parameter
@@ -550,10 +550,10 @@ And handle in your iOS app delegate or SwiftUI app.
 
 ### Example 3: Deep Link with Query Parameters
 
-**URL:** `fof://meal/52772?category=pasta&source=notification`
+**URL:** `xof://meal/52772?category=pasta&source=notification`
 
 **Flow:**
-1. DeepLinkResolver splits URL: `path="fof://meal/52772"`, `query={category: "pasta", source: "notification"}`
+1. DeepLinkResolver splits URL: `path="xof://meal/52772"`, `query={category: "pasta", source: "notification"}`
 2. Pattern matches: `{id: "52772"}`
 3. Params merged: `{id: "52772", category: "pasta", source: "notification"}`
 4. All params available in `BindingContext.params`
@@ -564,35 +564,35 @@ And handle in your iOS app delegate or SwiftUI app.
 **From ADB (Android):**
 ```bash
 # Open home screen
-adb shell am start -a android.intent.action.VIEW -d "fof://home" com.fof.demoapp
+adb shell am start -a android.intent.action.VIEW -d "xof://home" com.xof.demoapp
 
 # Open meal detail (from meal_demo_with_config_envelope.json)
-adb shell am start -a android.intent.action.VIEW -d "fof://meal/52772" com.fof.demoapp
+adb shell am start -a android.intent.action.VIEW -d "xof://meal/52772" com.xof.demoapp
 
 # Test with different meal IDs
-adb shell am start -a android.intent.action.VIEW -d "fof://meal/52773" com.fof.demoapp
-adb shell am start -a android.intent.action.VIEW -d "fof://meal/52774" com.fof.demoapp
+adb shell am start -a android.intent.action.VIEW -d "xof://meal/52773" com.xof.demoapp
+adb shell am start -a android.intent.action.VIEW -d "xof://meal/52774" com.xof.demoapp
 
 # With query parameters (if your route supports them)
-adb shell am start -a android.intent.action.VIEW -d "fof://meal/52772?category=pasta" com.fof.demoapp
+adb shell am start -a android.intent.action.VIEW -d "xof://meal/52772?category=pasta" com.xof.demoapp
 ```
 
 **From Browser (HTML):**
 ```html
-<a href="fof://meal/52772">Open Teriyaki Chicken Casserole</a>
+<a href="xof://meal/52772">Open Teriyaki Chicken Casserole</a>
 ```
 
 **From Another Android App:**
 ```kotlin
-val intent = Intent(Intent.ACTION_VIEW, Uri.parse("fof://meal/52772"))
+val intent = Intent(Intent.ACTION_VIEW, Uri.parse("xof://meal/52772"))
 startActivity(intent)
 ```
 
 **From Command Line (macOS/Linux):**
 ```bash
 # Using xdg-open (Linux) or open (macOS)
-xdg-open "fof://meal/52772"  # Linux
-open "fof://meal/52772"      # macOS
+xdg-open "xof://meal/52772"  # Linux
+open "xof://meal/52772"      # macOS
 ```
 
 **Testing in Android Studio:**
@@ -641,7 +641,7 @@ private fun splitQuery(url: String): Pair<String, Map<String, String>> {
     val idx = url.indexOf('?')
     if (idx == -1) return url to emptyMap()
     
-    val base = url.substring(0, idx)  // "fof://meal/52772"
+    val base = url.substring(0, idx)  // "xof://meal/52772"
     val q = url.substring(idx + 1)    // "category=pasta&source=notification"
     
     val params = q.split('&').mapNotNull {
@@ -719,8 +719,8 @@ Parameters are available when actions are triggered:
 **Solutions:**
 - Check AndroidManifest.xml has correct intent-filter
 - Verify `android:exported="true"` on activity
-- Check URL scheme matches: `fof://` not `https://`
-- Test with ADB: `adb shell am start -a android.intent.action.VIEW -d "fof://home" com.fof.demoapp`
+- Check URL scheme matches: `xof://` not `https://`
+- Test with ADB: `adb shell am start -a android.intent.action.VIEW -d "xof://home" com.xof.demoapp`
 
 #### 2. Deep Link Opens Wrong Screen
 
@@ -801,9 +801,9 @@ You can define multiple deep link patterns for the same route:
       "screenId": "detailScreen",
       "path": "/meal/{id}",
       "deepLinks": [
-        "fof://meal/{id}",
-        "fof://food/{id}",
-        "fof://recipe/{id}"
+        "xof://meal/{id}",
+        "xof://food/{id}",
+        "xof://recipe/{id}"
       ]
     }
   ]
@@ -820,17 +820,17 @@ All three patterns will route to the same screen, providing flexibility for diff
 
 ```mermaid
 flowchart TD
-    A["External Trigger<br/>fof://meal/52772"] --> B[Android OS Intent]
+    A["External Trigger<br/>xof://meal/52772"] --> B[Android OS Intent]
     B --> C[MainActivity.onCreate]
-    C --> D["extractDeepLink<br/>Returns: 'fof://meal/52772'"]
+    C --> D["extractDeepLink<br/>Returns: 'xof://meal/52772'"]
     D --> E[AppRoot receives deepLink]
     E --> F[Engine.boot loads routes]
-    F --> G["routeDefs = [<br/>  RouteDef('home', '/', ['fof://home']),<br/>  RouteDef('detail', '/meal/{id}', ['fof://meal/{id}'])<br/>]"]
+    F --> G["routeDefs = [<br/>  RouteDef('home', '/', ['xof://home']),<br/>  RouteDef('detail', '/meal/{id}', ['xof://meal/{id}'])<br/>]"]
     G --> H[engine.handleDeepLink]
     H --> I[DeepLinkResolver.resolve]
     I --> J{Match Pattern?}
-    J -->|Try 'fof://home'| K[No match]
-    J -->|Try 'fof://meal/{id}'| L[Match!]
+    J -->|Try 'xof://home'| K[No match]
+    J -->|Try 'xof://meal/{id}'| L[Match!]
     L --> M["Extract params:<br/>{id: '52772'}"]
     M --> N["Return NavTarget<br/>(routeId='detail', params={id: '52772'})"]
     N --> O[Engine.navigate]
@@ -852,12 +852,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["URL: fof://meal/52772<br/>Pattern: fof://meal/{id}"] --> B[Split by '/']
-    B --> C["URL segments: ['fof:', '', 'meal', '52772']<br/>Pattern segments: ['fof:', '', 'meal', '{id}']"]
+    A["URL: xof://meal/52772<br/>Pattern: xof://meal/{id}"] --> B[Split by '/']
+    B --> C["URL segments: ['xof:', '', 'meal', '52772']<br/>Pattern segments: ['xof:', '', 'meal', '{id}']"]
     C --> D{Segment count match?}
     D -->|No| E[Return null]
     D -->|Yes| F[Compare each segment]
-    F --> G["Segment 0: 'fof:' == 'fof:' ✓"]
+    F --> G["Segment 0: 'xof:' == 'xof:' ✓"]
     G --> H["Segment 1: '' == '' ✓"]
     H --> I["Segment 2: 'meal' == 'meal' ✓"]
     I --> J["Segment 3: '{id}' is placeholder"]
@@ -871,7 +871,7 @@ flowchart TD
 
 ## Summary
 
-Deep linking in FoF works through:
+Deep linking in XoF works through:
 
 1. **Platform layer** (Android/iOS) - Receives URL via Intent/URL scheme and extracts it
 2. **App layer** (MainActivity/AppRoot) - Passes URL string to engine
@@ -897,21 +897,21 @@ Deep linking in FoF works through:
   "routes": [
     {
       "id": "home",
-      "deepLinks": ["fof://home"]
+      "deepLinks": ["xof://home"]
     },
     {
       "id": "detail",
-      "deepLinks": ["fof://meal/{id}"]
+      "deepLinks": ["xof://meal/{id}"]
     }
   ]
 }
 ```
 
 **Supported URLs:**
-- `fof://home` → Opens home screen
-- `fof://meal/52772` → Opens detail screen with id=52772
-- `fof://meal/52773` → Opens detail screen with id=52773
-- `fof://meal/52772?category=pasta` → Opens detail screen with id=52772 and category=pasta
+- `xof://home` → Opens home screen
+- `xof://meal/52772` → Opens detail screen with id=52772
+- `xof://meal/52773` → Opens detail screen with id=52773
+- `xof://meal/52772?category=pasta` → Opens detail screen with id=52772 and category=pasta
 
 The system is flexible, supporting multiple patterns, parameters, and query strings, all configured declaratively in JSON without code changes.
 

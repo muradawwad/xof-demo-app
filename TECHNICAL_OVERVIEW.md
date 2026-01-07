@@ -1,15 +1,15 @@
-# FOF Demo App – Technical Overview
+# XOF Demo App – Technical Overview
 
 This document captures the current architecture, data flow, network integration, renderer layer, and operational requirements for the Meals demo.
 
 ## Architecture
 - **composeApp (KMP app)**: Entry (`AppRoot`) boots a JSON feature envelope and renders via Compose.
-- **fof-engine-\***: Core (nav/state), runtime (bindings/actions), spec (envelope models/validation).
-- **fof-renderer-compose**: Minimal Compose renderer + platform image support.
-- **fof-network-\***: Network abstractions (`HttpClient`, `HttpRequest/Response`, `NetworkConfig`) and Ktor implementation.
+- **xof-engine-\***: Core (nav/state), runtime (bindings/actions), spec (envelope models/validation).
+- **xof-renderer-compose**: Minimal Compose renderer + platform image support.
+- **xof-network-\***: Network abstractions (`HttpClient`, `HttpRequest/Response`, `NetworkConfig`) and Ktor implementation.
 
 ## Data Flow (Meals)
-1. `AppRoot` boots `fof/feature/meal_demo_envelope.json`.
+1. `AppRoot` boots `xof/feature/meal_demo_envelope.json`.
 2. Engine decodes envelope, validates (now logs validation errors instead of failing).
 3. `home` screen loads `search` data source: `https://www.themealdb.com/api/json/v1/1/search.php?s=${state.search}`.
 4. List renders meals; tap navigates to `detail` with `id`.
@@ -22,7 +22,7 @@ This document captures the current architecture, data flow, network integration,
   - `networkConfig` allowlist: `themealdb.com`, logging enabled.
   - Registers renderers; routes `onAction` through `BindingResolver` then dispatches `EngineAction`.
   - Impressions forwarded to analytics.
-- **Engine (`fof-engine-core/.../FeatureEngine.kt`)**
+- **Engine (`xof-engine-core/.../FeatureEngine.kt`)**
   - Boots envelope; validates via `SpecValidator` (logs errors, does not abort).
   - Data sources: `asset` (bundled JSON), `http.getJson` (HTTP fetch → JSON parse).
   - Maintains `EngineSnapshot` (state, params, data, screen) as `StateFlow`.
@@ -30,7 +30,7 @@ This document captures the current architecture, data flow, network integration,
   - `BindingContext` holds `state`, `params`, `data`, `item`.
   - `BindingResolver` resolves `${...}` from roots (`state`, `params`, `data.<ds>`, `item`).
   - Actions: `setState`, `refresh`, `navigate/back`, `track`, plus custom dispatched via `EngineAction(type, params)`.
-- **Renderer (`fof-renderer-compose`)**
+- **Renderer (`xof-renderer-compose`)**
   - Defaults: `Column`, `Row`, `Text`, `Button`, `TextField`, `Card`, `LazyColumn`, `Spacer`, `Divider`.
   - Platform actuals:
     - Android (`src/androidMain/.../ComponentRegistry.android.kt`): `Image` via Coil (`coil-compose`), props `url/src`, optional `heightDp`, `contentDescription`.
@@ -39,13 +39,13 @@ This document captures the current architecture, data flow, network integration,
   - `RenderContext` carries `binding`, `onAction(ActionSpec, BindingContext)`, `onImpression`.
   - `LazyColumn` passes `item` into child binding for item templates.
 - **Network**
-  - Abstraction in `fof-network-api`; Ktor impl in `fof-network-ktor`.
+  - Abstraction in `xof-network-api`; Ktor impl in `xof-network-ktor`.
   - `NetworkConfig.allowedHosts` enforces host allowlist; update if backend changes.
 
 ## Envelope (Meals) – structure
 Files:
-- Android: `composeApp/src/androidMain/assets/fof/feature/meal_demo_envelope.json`
-- iOS: `composeApp/src/iosMain/resources/fof/feature/meal_demo_envelope.json`
+- Android: `composeApp/src/androidMain/assets/xof/feature/meal_demo_envelope.json`
+- iOS: `composeApp/src/iosMain/resources/xof/feature/meal_demo_envelope.json`
 
 Content highlights:
 - Routes: `home (/)`, `detail (/meal/{id})`.
@@ -71,8 +71,8 @@ After editing envelope payload, run (adjust path if needed):
 python3 - <<'PY'
 import json, hashlib, pathlib
 paths = [
-    'composeApp/src/androidMain/assets/fof/feature/meal_demo_envelope.json',
-    'composeApp/src/iosMain/resources/fof/feature/meal_demo_envelope.json'
+    'composeApp/src/androidMain/assets/xof/feature/meal_demo_envelope.json',
+    'composeApp/src/iosMain/resources/xof/feature/meal_demo_envelope.json'
 ]
 for p in paths:
     obj = json.loads(pathlib.Path(p).read_text())

@@ -9,7 +9,7 @@ echo "=============================="
 echo ""
 
 # Check if Xcode project already exists
-if [ -d "FoFDemoApp.xcodeproj" ] || [ -d "FoFDemoApp.xcworkspace" ]; then
+if [ -d "XoFDemoApp.xcodeproj" ] || [ -d "XoFDemoApp.xcworkspace" ]; then
     echo "✅ Xcode project already exists!"
     echo ""
     echo "Updating Podfile..."
@@ -28,7 +28,7 @@ if [ -d "FoFDemoApp.xcodeproj" ] || [ -d "FoFDemoApp.xcworkspace" ]; then
     echo "✅ Setup complete!"
     echo ""
     echo "Open the workspace:"
-    echo "  open FoFDemoApp.xcworkspace"
+    echo "  open XoFDemoApp.xcworkspace"
 else
     echo "❌ Xcode project not found"
     echo ""
@@ -38,9 +38,9 @@ else
     echo "2. File → New → Project"
     echo "3. iOS → App"
     echo "4. Configure:"
-    echo "   - Product Name: FoFDemoApp"
+    echo "   - Product Name: XoFDemoApp"
     echo "   - Team: Your team (or 'None' for simulator)"
-    echo "   - Organization Identifier: com.fof"
+    echo "   - Organization Identifier: com.xof"
     echo "   - Interface: SwiftUI"
     echo "   - Language: Swift"
     echo "   - Save location: $(pwd)"

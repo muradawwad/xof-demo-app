@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# iOS Setup Script for FoF Demo App
+# iOS Setup Script for XoF Demo App
 # This script helps set up the iOS app for running
 
 set -e
 
-echo "🍎 FoF iOS Setup"
+echo "🍎 XoF iOS Setup"
 echo "=================="
 echo ""
 
@@ -43,9 +43,9 @@ echo "=============="
 echo ""
 echo "1. Open Xcode"
 echo "2. Create a new iOS App project:"
-echo "   - Product Name: FoFDemoApp"
+echo "   - Product Name: XoFDemoApp"
 echo "   - Team: Your Apple Developer Team"
-echo "   - Organization Identifier: com.fof"
+echo "   - Organization Identifier: com.xof"
 echo "   - Interface: SwiftUI"
 echo "   - Language: Swift"
 echo "   - Save to: composeApp/iosApp/"
@@ -53,15 +53,15 @@ echo ""
 echo "3. Add the framework to your Xcode project:"
 echo "   - Drag $FRAMEWORK_PATH into Xcode"
 echo "   - Check 'Copy items if needed'"
-echo "   - Add to target: FoFDemoApp"
+echo "   - Add to target: XoFDemoApp"
 echo ""
 echo "4. Replace ContentView.swift with the one in:"
-echo "   composeApp/iosApp/FoFDemoApp/ContentView.swift"
+echo "   composeApp/iosApp/XoFDemoApp/ContentView.swift"
 echo ""
 echo "5. Add ComposeView.swift from:"
-echo "   composeApp/iosApp/FoFDemoApp/ComposeView.swift"
+echo "   composeApp/iosApp/XoFDemoApp/ComposeView.swift"
 echo ""
-echo "6. Update Info.plist (see composeApp/iosApp/FoFDemoApp/Info.plist)"
+echo "6. Update Info.plist (see composeApp/iosApp/XoFDemoApp/Info.plist)"
 echo ""
 echo "7. Build and run in Xcode!"
 echo ""

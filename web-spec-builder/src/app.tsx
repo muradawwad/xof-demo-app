@@ -195,7 +195,7 @@ function App() {
         >
           <Container maxWidth="xl" sx={{ py: 3 }}>
             <Typography variant="h5" gutterBottom>
-              FoF Spec Builder
+              XoF Spec Builder
             </Typography>
             <Grid container spacing={2}>
                 <Grid item xs={12} md={3}>

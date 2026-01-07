@@ -25,9 +25,9 @@ proguard/
 
 # iOS / Xcode
 *.xcworkspace
-!composeApp/iosApp/FoFDemoApp.xcworkspace
+!composeApp/iosApp/XoFDemoApp.xcworkspace
 *.xcodeproj
-!composeApp/iosApp/FoFDemoApp/FoFDemoApp.xcodeproj
+!composeApp/iosApp/XoFDemoApp/XoFDemoApp.xcodeproj
 Pods/
 Podfile.lock
 *.xcuserstate
@@ -65,7 +65,7 @@ xcshareddata/
 Pods/
 Podfile.lock
 *.xcworkspace
-!composeApp/iosApp/FoFDemoApp.xcworkspace
+!composeApp/iosApp/XoFDemoApp.xcworkspace
 
 # Kotlin
 *.kotlin_module
@@ -94,7 +94,7 @@ package-lock.json
 composeApp/build/
 composeApp/iosApp/Pods/
 composeApp/iosApp/*.xcworkspace
-!composeApp/iosApp/FoFDemoApp.xcworkspace
+!composeApp/iosApp/XoFDemoApp.xcworkspace
 composeApp/iosApp/Podfile.lock
 
 # Temporary files
@@ -116,6 +116,6 @@ composeApp/iosApp/Podfile.lock
 .generated/
 
 # Keep workspace file but ignore user data
-composeApp/iosApp/FoFDemoApp.xcworkspace/xcuserdata/
-composeApp/iosApp/FoFDemoApp/FoFDemoApp.xcodeproj/xcuserdata/
-composeApp/iosApp/FoFDemoApp/FoFDemoApp.xcodeproj/project.xcworkspace/xcuserdata/
+composeApp/iosApp/XoFDemoApp.xcworkspace/xcuserdata/
+composeApp/iosApp/XoFDemoApp/XoFDemoApp.xcodeproj/xcuserdata/
+composeApp/iosApp/XoFDemoApp/XoFDemoApp.xcodeproj/project.xcworkspace/xcuserdata/

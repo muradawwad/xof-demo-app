@@ -4,8 +4,8 @@
 
 A new feature envelope with configuration has been created:
 
-- **Android**: `composeApp/src/androidMain/assets/fof/feature/meal_demo_with_config_envelope.json`
-- **iOS**: `composeApp/src/iosMain/resources/fof/feature/meal_demo_with_config_envelope.json`
+- **Android**: `composeApp/src/androidMain/assets/xof/feature/meal_demo_with_config_envelope.json`
+- **iOS**: `composeApp/src/iosMain/resources/xof/feature/meal_demo_with_config_envelope.json`
 
 ## 📋 What's Included
 
@@ -101,7 +101,7 @@ The feature demonstrates using config strings in components:
 
 ```kotlin
 engine.boot(
-    envelopePath = "fof/feature/meal_demo_with_config_envelope.json",
+    envelopePath = "xof/feature/meal_demo_with_config_envelope.json",
     initialRouteId = "home"
 )
 ```

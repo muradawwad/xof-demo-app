@@ -13,7 +13,7 @@ import {
 import InfoIcon from '@mui/icons-material/Info';
 import { useBuilderStore } from '../state/store';
 import { fetchFigmaVariables, extractFileKeyFromUrl } from '../utils/figmaApi';
-import { convertFigmaToFofConfig } from '../utils/figmaToFof';
+import { convertFigmaToXofConfig } from '../utils/figmaToXof';
 
 export function FigmaImportPanel() {
   const [fileKeyOrUrl, setFileKeyOrUrl] = useState('');
@@ -62,11 +62,11 @@ export function FigmaImportPanel() {
         throw new Error('No variables found in this Figma file. Make sure variables are defined.');
       }
 
-      // Convert to FoF config
-      const fofConfig = convertFigmaToFofConfig(variables);
+      // Convert to XoF config
+      const xofConfig = convertFigmaToXofConfig(variables);
 
       // Update the builder store
-      updateConfig(fofConfig);
+      updateConfig(xofConfig);
 
       // Save token to localStorage (optional, for convenience)
       localStorage.setItem('figma_token', token);

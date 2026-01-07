@@ -36,12 +36,12 @@ Fetch Figma tokens when the app starts and merge with app config.
 ### Implementation
 
 ```kotlin
-// composeApp/src/commonMain/kotlin/com/fof/demoapp/config/FigmaConfigLoader.kt
+// composeApp/src/commonMain/kotlin/com/xof/demoapp/config/FigmaConfigLoader.kt
 
-package com.fof.demoapp.config
+package com.xof.demoapp.config
 
-import com.fof.network.HttpClient
-import com.fof.network.NetworkConfig
+import com.xof.network.HttpClient
+import com.xof.network.NetworkConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -167,7 +167,7 @@ data class FigmaVariable(
 ### Usage in AppRoot
 
 ```kotlin
-// composeApp/src/commonMain/kotlin/com/fof/demoapp/AppRoot.kt
+// composeApp/src/commonMain/kotlin/com/xof/demoapp/AppRoot.kt
 
 @Composable
 fun AppRoot(bytesStore: BytesStore, deepLink: String? = null) {
@@ -225,9 +225,9 @@ expect fun getFigmaToken(): String?
 
 **Android:**
 ```kotlin
-// composeApp/src/androidMain/kotlin/com/fof/demoapp/PlatformConfig.kt
+// composeApp/src/androidMain/kotlin/com/xof/demoapp/PlatformConfig.kt
 
-package com.fof.demoapp
+package com.xof.demoapp
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -265,9 +265,9 @@ private fun getSharedPreferences(): SharedPreferences {
 
 **iOS:**
 ```kotlin
-// composeApp/src/iosMain/kotlin/com/fof/demoapp/PlatformConfig.kt
+// composeApp/src/iosMain/kotlin/com/xof/demoapp/PlatformConfig.kt
 
-package com.fof.demoapp
+package com.xof.demoapp
 
 import platform.Foundation.NSUserDefaults
 
@@ -308,7 +308,7 @@ fun main() {
     println("Converting to AppConfig...")
     val config = convertToAppConfig(variables)
     
-    val outputFile = File("composeApp/src/androidMain/assets/fof/config/figma_config.json")
+    val outputFile = File("composeApp/src/androidMain/assets/xof/config/figma_config.json")
     outputFile.parentFile.mkdirs()
     outputFile.writeText(Json { prettyPrint = true }.encodeToString(config))
     
@@ -357,7 +357,7 @@ fun extractColor(variables: List<Map<String, Any>>, name: String): String {
 // composeApp/build.gradle.kts
 
 tasks.register("syncFigmaConfig") {
-    group = "fof"
+    group = "xof"
     description = "Sync Figma design tokens to app config"
     
     doLast {
@@ -391,12 +391,12 @@ tasks.named("assembleDebug") {
 ### Loading in App
 
 ```kotlin
-// composeApp/src/commonMain/kotlin/com/fof/demoapp/config/AppConfigLoader.kt
+// composeApp/src/commonMain/kotlin/com/xof/demoapp/config/AppConfigLoader.kt
 
 suspend fun loadAppConfigFromAssets(bytesStore: BytesStore): AppConfig {
     return try {
         // Try to load Figma config first
-        val figmaConfigBytes = bytesStore.read("fof/config/figma_config.json")
+        val figmaConfigBytes = bytesStore.read("xof/config/figma_config.json")
         val json = Json { ignoreUnknownKeys = true }
         val configData = json.parseToJsonElement(figmaConfigBytes.decodeToString()).jsonObject
         
